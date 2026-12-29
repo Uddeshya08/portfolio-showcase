@@ -1,39 +1,19 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-
-const navItems = [
-  { label: "Projects", href: "#work" },
-  { label: "Stack", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
-
-const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md">
-      <div className="relative flex items-center justify-center md:justify-between px-6 md:px-12 py-5">
-        <a href="#" className="font-display text-2xl font-bold tracking-tight text-foreground text-center">
-          UDDESHYA
-        </a>
-
-
-
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-10">
-          {navItems.map((item) => (
-            <a key={item.label} href={item.href} className="nav-link">
-              {item.label}
-            </a>
-          ))}
-        </div>
+import { useRef, useState } from "react";
+const links = [{ label: "Work", href: "#work" }, { label: "Expertise", href: "#services" }, { label: "About", href: "#about" }, { label: "Contact", href: "#contact" }];
+export default function Navbar() {
+    const [open, setOpen] = useState(false);
+    const toggle = useRef<HTMLButtonElement>(null);
+    return <header className="site-header" onKeyDown={(event) => { if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+    } }}>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <nav className="site-nav" aria-label="Main navigation">
+      <a className="wordmark" href="#top" aria-label="Uddeshya Sharma home">uddeshya<span>.</span></a>
+      <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="navigation-links" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
+      <div id="navigation-links" className={`navigation-links ${open ? "is-open" : ""}`}>
+        {links.map(link => <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}<span aria-hidden="true">↗</span></a>)}
       </div>
-
-      {/* Mobile menu */}
-
     </nav>
-  );
-};
-
-export default Navbar;
+  </header>;
+}
