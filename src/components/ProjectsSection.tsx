@@ -1,83 +1,97 @@
-import { motion } from "framer-motion";
-import project1 from "@/assets/project-1.png";
-import project2 from "@/assets/project-2.png";
-import project3 from "@/assets/project-2.jpg";
-import project4 from "@/assets/project-4.jpg";
-import project5 from "@/assets/project-5.jpg";
+interface Project {
+  name: string;
+  category: string;
+  stack?: string;
+  url?: string;
+  description?: string;
+  theme: string;
+  displayName: string;
+}
 
-const projects = [
-  { title: "E-Commerce", category: "Next.js + Medusa", image: project1, url: "https://www.jardinbotanica.com" },
-  { title: "Game", category: "No code", image: project2, url: "https://rapidfire-game.lovable.app/" },
-  { title: "Coming Soon", category: "Dashboard · PostgreSQL", image: project3 },
-  { title: "Coming Soon", category: "Real-Time Chat · Socket.io", image: project4 },
-  { title: "Coming Soon", category: "Healthcare App · React + AWS", image: project5 },
+const projects: Project[] = [
+  {
+    name: "Jardin Botanica",
+    displayName: "Jardin\nBotanica",
+    category: "E-commerce",
+    stack: "Next.js / Medusa",
+    url: "https://www.jardinbotanica.com",
+    description: "A digital storefront bringing a botanical brand online.",
+    theme: "botanica",
+  },
+  {
+    name: "Dentheal",
+    displayName: "dentheal.",
+    category: "Website",
+    url: "https://www.dentheals.com/",
+    theme: "dentheal",
+  },
+  {
+    name: "Mehrdubai",
+    displayName: "MEHR\nDUBAI",
+    category: "Website",
+    url: "https://mehrdubai.com/",
+    theme: "mehrdubai",
+  },
+  {
+    name: "Rapidfire",
+    displayName: "RAPID\nFIRE",
+    category: "Interactive experience",
+    stack: "No-code / Lovable",
+    url: "https://rapidfire-game.lovable.app/",
+    description: "A browser game exploring playful interactions and rapid product development.",
+    theme: "rapidfire",
+  },
 ];
 
-const ProjectsSection = () => {
+function ProjectContent({ project }: { project: Project }) {
   return (
-    <section id="work" className="px-6 md:px-12 py-24">
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        className="mb-4"
-      >
-        <span className="label-caps text-muted-foreground">● Selected Work</span>
-      </motion.div>
+    <>
+      <div className="work-poster" aria-hidden="true">
+        <span className="work-poster-category">{project.category}</span>
+        <span className="work-poster-title">{project.displayName}</span>
+        <span className="work-poster-footer">
+          <span>{project.stack || project.name}</span>
+          {project.url && <span className="work-arrow">↗</span>}
+        </span>
+      </div>
+      <div className="work-caption">
+        <h3>{project.name}</h3>
+        {project.url && <span className="work-link-label">Explore website ↗</span>}
+      </div>
+      {project.description && <p className="work-description">{project.description}</p>}
+    </>
+  );
+}
 
-      {/* Spaced letter heading like the original */}
-      <motion.h2
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        className="display-section text-[clamp(2rem,6vw,5rem)] text-foreground mb-16"
-      >
-        Many
-        <br />
-        Projects
-      </motion.h2>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-        {projects.map((project, i) => {
-          const item = (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-              className={`group cursor-pointer ${i === 0 ? "md:col-span-2" : ""}`}
-            >
-              <div className={`image-reveal ${i === 0 ? "h-[50vh] md:h-[500px]" : "h-[40vh] md:h-[350px]"}`}>
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <div className="mt-4 flex items-center justify-between">
-                <h3 className="font-display text-xl md:text-2xl font-bold text-foreground">
-                  {project.title}
-                </h3>
-                <span className="label-caps text-muted-foreground">{project.category}</span>
-              </div>
-            </motion.div>
-          );
-
-          if (project.url) {
-            return (
-              <a key={project.title} href={project.url} target="_blank" rel="noopener noreferrer">
-                {item}
+export default function ProjectsSection() {
+  return (
+    <section id="work" className="portfolio-section">
+      <div className="section-heading">
+        <div>
+          <span className="eyebrow">Selected work</span>
+          <h2>Different worlds.<br />Same attention to detail.</h2>
+        </div>
+        <p>From digital storefronts to playful experiences.<br />A few projects I’ve helped bring to life.</p>
+      </div>
+      <div className="work-grid">
+        {projects.map((project) => (
+          <article className={`work-card work-${project.theme}`} key={project.name}>
+            {project.url ? (
+              <a
+                className="work-card-link"
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Explore ${project.name} website (opens in a new tab)`}
+              >
+                <ProjectContent project={project} />
               </a>
-            );
-          }
-
-          return item;
-        })}
+            ) : (
+              <ProjectContent project={project} />
+            )}
+          </article>
+        ))}
       </div>
     </section>
   );
-};
-
-export default ProjectsSection;
+}
